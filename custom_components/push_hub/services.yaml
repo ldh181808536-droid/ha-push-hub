@@ -4,7 +4,7 @@ send:
   fields:
     title:
       name: 标题
-      description: 消息标题（企业微信中作为加粗标题显示）
+      description: 消息标题（企业微信中显示为【标题】）
       example: "⚠️ 告警"
     message:
       name: 内容

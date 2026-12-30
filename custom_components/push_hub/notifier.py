@@ -35,12 +35,19 @@ def _plain_text(title: str | None, message: str | None) -> str:
     return f"{title}\n{message}" if title else message
 
 
+def _truncate_bytes(text: str, limit: int) -> str:
+    data = text.encode("utf-8")
+    if len(data) <= limit:
+        return text
+    return data[:limit].decode("utf-8", "ignore")
+
+
 async def _send_wecom(session: aiohttp.ClientSession, webhook: str, title: str, message: str) -> str:
     title = (title or "").strip()
     message = (message or "").strip()
-    content = f"**{title}**\n{message}" if title else message
-    content = content[:4000]
-    payload = {"msgtype": "markdown", "markdown": {"content": content}}
+    content = f"【{title}】\n{message}" if title else message
+    content = _truncate_bytes(content, 2000)
+    payload = {"msgtype": "text", "text": {"content": content}}
     async with session.post(webhook, json=payload, timeout=_TIMEOUT) as resp:
         text = await resp.text()
         if resp.status != 200:
