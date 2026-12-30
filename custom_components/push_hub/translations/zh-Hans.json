@@ -1,0 +1,76 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "统一消息推送",
+        "description": "填写要启用的推送渠道；留空的渠道不会启用。保存后可在“配置”里随时修改。",
+        "data": {
+          "wecom_webhook": "企业微信群机器人 Webhook 地址",
+          "feishu_webhook": "飞书自定义机器人 Webhook 地址",
+          "feishu_secret": "飞书机器人签名密钥（可选）",
+          "telegram_token": "Telegram Bot Token",
+          "telegram_chat_id": "Telegram Chat ID",
+          "app_service": "HA App 通知服务（如 notify.mobile_app_pku110）"
+        }
+      }
+    },
+    "error": {
+      "no_channel": "至少需要填写一个推送渠道",
+      "invalid_url": "Webhook 地址需要以 http:// 或 https:// 开头",
+      "telegram_incomplete": "Telegram Bot Token 和 Chat ID 需要同时填写",
+      "invalid_app_service": "HA App 通知服务格式应为 notify.xxx"
+    },
+    "abort": {
+      "single_instance_allowed": "统一消息推送已经配置过了，请在已有条目里点“配置”修改参数。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "修改推送配置",
+        "description": "修改后立即生效。留空对应渠道即关闭该渠道。",
+        "data": {
+          "wecom_webhook": "企业微信群机器人 Webhook 地址",
+          "feishu_webhook": "飞书自定义机器人 Webhook 地址",
+          "feishu_secret": "飞书机器人签名密钥（可选）",
+          "telegram_token": "Telegram Bot Token",
+          "telegram_chat_id": "Telegram Chat ID",
+          "app_service": "HA App 通知服务（如 notify.mobile_app_pku110）"
+        }
+      }
+    },
+    "error": {
+      "no_channel": "至少需要填写一个推送渠道",
+      "invalid_url": "Webhook 地址需要以 http:// 或 https:// 开头",
+      "telegram_incomplete": "Telegram Bot Token 和 Chat ID 需要同时填写",
+      "invalid_app_service": "HA App 通知服务格式应为 notify.xxx"
+    }
+  },
+  "entity": {
+    "button": {
+      "test": {
+        "name": "发送测试消息"
+      }
+    }
+  },
+  "services": {
+    "send": {
+      "name": "发送消息",
+      "description": "通过所有已填写的渠道（企业微信 / 飞书 / Telegram / HA App）推送一条消息",
+      "fields": {
+        "title": {
+          "name": "标题",
+          "description": "消息标题"
+        },
+        "message": {
+          "name": "内容",
+          "description": "消息正文"
+        },
+        "data": {
+          "name": "附加数据",
+          "description": "透传给 HA App 通知的扩展数据"
+        }
+      }
+    }
+  }
+}

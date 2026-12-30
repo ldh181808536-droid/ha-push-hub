@@ -1,0 +1,15 @@
+send:
+  name: 发送消息
+  description: 通过所有已填写的渠道（企业微信 / 飞书 / Telegram / HA App）推送一条消息
+  fields:
+    title:
+      name: 标题
+      description: 消息标题（企业微信中作为加粗标题显示）
+      example: "⚠️ 告警"
+    message:
+      name: 内容
+      description: 消息正文
+      example: "Docker 容器异常：homeassistant 当前状态 unknown"
+    data:
+      name: 附加数据
+      description: 透传给 HA App 通知的扩展数据（如 image / clickAction / priority）
